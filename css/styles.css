@@ -1,0 +1,611 @@
+/* ============================================================
+   Боровлянская гимназия — главная страница
+   Дизайн-макет: 1440 × 1752, всё scaled через rem (1rem = 10px @1440)
+   ============================================================ */
+
+@font-face {
+  font-family: "Philosopher";
+  src: url("../assets/fonts/Philosopher-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("../assets/fonts/Philosopher-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("../assets/fonts/Philosopher-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("../assets/fonts/Philosopher-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vujahday Script";
+  src: url("../assets/fonts/VujahdayScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #4f6d7a;
+  --ink-deep: #3f5a66;
+  --paper: #f4f1ea;
+  --ivory: #f7f4ed;
+  --hairline: rgba(79, 109, 122, 0.18);
+
+  /* 1rem = 10px при ширине 1440px, дальше масштабируется пропорционально */
+  font-size: min(0.694444vw, 14px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #5b7884;
+  color: var(--ivory);
+  font-family: "Philosopher", "Times New Roman", serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ============================ HERO ============================ */
+
+.hero {
+  position: relative;
+  height: 87.4rem;
+  overflow: hidden;
+  background: #5b7884 url("../assets/images/texture-hero.png") center / cover no-repeat;
+  isolation: isolate;
+}
+
+.hero__inner {
+  position: relative;
+  height: 100%;
+  z-index: 3;
+}
+
+.hero__wave {
+  position: absolute;
+  top: 1.5rem;
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  opacity: 0.42;
+  filter: blur(0.3rem);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero__school {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  padding-top: 3.4rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 3rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: rgba(247, 244, 237, 0.92);
+  animation: fade-up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero__school-name {
+  font-style: italic;
+}
+
+.hero__quote {
+  position: relative;
+  z-index: 3;
+  margin: 10.8rem auto 0;
+  max-width: 96rem;
+  padding: 0 2rem;
+  text-align: center;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 6.8rem;
+  line-height: 1.03;
+  letter-spacing: 0.002em;
+  color: rgba(250, 247, 241, 0.97);
+  text-shadow:
+    0 0.4rem 1.2rem rgba(31, 53, 63, 0.28),
+    0 1.2rem 3.6rem rgba(31, 53, 63, 0.2);
+  animation: fade-up 1s 0.08s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero__portrait {
+  position: absolute;
+  left: 50%;
+  bottom: -1.3rem;
+  z-index: 1;
+  width: 53.4rem;
+  height: 52.6rem;
+  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) brightness(1.06) contrast(0.96);
+  pointer-events: none;
+  animation: portrait-in 1.4s 0.15s ease both;
+}
+
+.hero__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48.4rem;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 17.4rem 0 7.8rem;
+  animation: fade-up 1.1s 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero__formula {
+  font-family: "Vujahday Script", "Philosopher", cursive;
+  font-size: 5.6rem;
+  line-height: 1;
+  color: rgba(250, 247, 241, 0.95);
+  transform: rotate(-3.5deg);
+  transform-origin: left center;
+}
+
+.hero__author {
+  margin: 0;
+  font-style: italic;
+  font-size: 4.6rem;
+  line-height: 1.16;
+  color: rgba(247, 244, 237, 0.92);
+  text-align: left;
+}
+
+/* ============================ NAV ============================ */
+
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  height: 35.2rem;
+  background: var(--paper);
+}
+
+.nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 0 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-left: 1px solid var(--hairline);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav__item:nth-child(1) { flex: 0 0 25%; border-left: 0; }
+.nav__item:nth-child(2) { flex: 0 0 25%; }
+.nav__item:nth-child(3) { flex: 0 0 25%; }
+.nav__item:nth-child(4) { flex: 0 0 25%; }
+
+.nav__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 6.8rem;
+  text-transform: uppercase;
+  font-size: 2.9rem;
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  text-align: center;
+}
+
+.nav__icon {
+  width: 6.4rem;
+  height: 6.4rem;
+  object-fit: contain;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.nav__item:hover {
+  background-color: rgba(79, 109, 122, 0.045);
+  color: var(--ink-deep);
+}
+
+.nav__item:hover .nav__icon {
+  transform: translateY(-0.35rem);
+}
+
+.nav__item:focus-visible {
+  outline: 0.2rem solid rgba(79, 109, 122, 0.5);
+  outline-offset: -0.6rem;
+}
+
+/* ============================ FOOTER ============================ */
+
+.footer {
+  position: relative;
+  height: 60rem;
+  overflow: hidden;
+  background: #5b7884 url("../assets/images/texture-footer.png") center / cover no-repeat;
+  isolation: isolate;
+}
+
+.footer__inner {
+  position: relative;
+  height: 100%;
+  z-index: 2;
+}
+
+.footer__wave {
+  position: absolute;
+  right: -8rem;
+  bottom: 0;
+  z-index: 0;
+  width: 90rem;
+  max-width: none;
+  opacity: 0.4;
+  filter: blur(0.3rem);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer__media {
+  position: absolute;
+  left: 2.7rem;
+  top: 6rem;
+  width: 66.2rem;
+  height: 37.2rem;
+  margin: 0;
+  padding: 0.28rem;
+  border-radius: 3.4rem;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    rgba(238, 250, 254, 0.92) 0%,
+    rgba(255, 255, 255, 0.34) 14%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.12) 60%,
+    rgba(255, 255, 255, 0.34) 84%,
+    rgba(233, 248, 253, 0.82) 100%
+  );
+  box-shadow:
+    0 2rem 5rem rgba(21, 42, 53, 0.18),
+    0 0 0 0.1rem rgba(255, 255, 255, 0.2),
+    0 0 4.4rem rgba(210, 240, 248, 0.16),
+    inset 0 0.2rem 0.4rem rgba(255, 255, 255, 0.4),
+    inset 0 -0.2rem 0.4rem rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(0.4rem);
+  backdrop-filter: blur(0.4rem);
+}
+
+.footer__media::after {
+  content: "";
+  position: absolute;
+  inset: 0.28rem;
+  z-index: 2;
+  border-radius: 3.12rem;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 6%,
+    rgba(255, 255, 255, 0) 19%,
+    rgba(255, 255, 255, 0) 81%,
+    rgba(255, 255, 255, 0.07) 95%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  background-color: rgba(255, 255, 255, 0.035);
+  box-shadow:
+    inset 0 0.2rem 0.5rem rgba(255, 255, 255, 0.35),
+    inset 0 -0.2rem 0.5rem rgba(255, 255, 255, 0.18),
+    inset 0 0 4rem rgba(255, 255, 255, 0.12);
+}
+
+.footer__gif {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.12rem;
+  object-fit: cover;
+}
+
+.footer__nav-wrap {
+  position: absolute;
+  left: 75rem;
+  right: 5rem;
+  top: 16.3rem;
+  text-align: center;
+}
+
+.footer__title {
+  margin: 0;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 3.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.055em;
+  color: rgba(247, 244, 237, 0.95);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 52rem;
+  margin: 2.4rem auto 0;
+  column-gap: 3rem;
+  row-gap: 3.2rem;
+  font-size: 3rem;
+  letter-spacing: 0.035em;
+}
+
+.footer__links a {
+  color: rgba(247, 244, 237, 0.82);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.footer__links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.7rem;
+  text-decoration-thickness: 0.1rem;
+}
+
+.footer__links a:focus-visible {
+  outline: 0.2rem solid rgba(247, 244, 237, 0.7);
+  outline-offset: 0.4rem;
+}
+
+.footer__copyright {
+  position: absolute;
+  left: 75rem;
+  right: 5rem;
+  bottom: 11.6rem;
+  margin: 0;
+  font-size: 2.9rem;
+  letter-spacing: 0.015em;
+  color: rgba(247, 244, 237, 0.7);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ========================== АНИМАЦИИ ========================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portrait-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================ MOBILE ============================ */
+
+@media (max-width: 760px) {
+  .page {
+    max-width: none;
+  }
+
+  /* --- hero --- */
+  .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__inner {
+    height: auto;
+  }
+
+  .hero__wave {
+    top: 10px;
+    left: -50%;
+    width: 200%;
+    opacity: 0.2;
+    filter: blur(6px);
+  }
+
+  .hero__school {
+    padding: 22px 14px 0;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+  }
+
+  .hero__quote {
+    margin-top: 32px;
+    max-width: none;
+    padding: 0 8px;
+    font-size: 22px;
+    line-height: 1.22;
+  }
+
+  .hero__meta {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-top: 26px;
+    padding: 0 22px;
+    align-items: flex-start;
+  }
+
+  .hero__formula {
+    font-size: 27px;
+    transform: rotate(-4deg);
+  }
+
+  .hero__author {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .hero__portrait {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: block;
+    width: 76%;
+    max-width: 320px;
+    height: auto;
+    margin: 14px auto 0;
+    transform: none;
+    filter: grayscale(1) contrast(1.02);
+    animation: portrait-in 1.2s ease both;
+  }
+
+  /* --- nav --- */
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+
+  .nav__item {
+    gap: 14px;
+    padding: 26px 8px;
+    border-left: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .nav__label {
+    min-height: 0;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav__item:nth-child(1),
+  .nav__item:nth-child(3) {
+    border-left: 0;
+  }
+
+  .nav__item:nth-child(3),
+  .nav__item:nth-child(4) {
+    border-bottom: 0;
+  }
+
+  .nav__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* --- footer --- */
+  .footer {
+    height: auto;
+    padding: 28px 18px 26px;
+  }
+
+  .footer__wave {
+    width: 330px;
+    right: -90px;
+    bottom: -80px;
+    opacity: 0.22;
+  }
+
+  .footer__media {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    padding: 2px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(27, 47, 57, 0.22);
+  }
+
+  .footer__media::after {
+    inset: 2px;
+    border-radius: 10px;
+  }
+
+  .footer__gif {
+    border-radius: 10px;
+  }
+
+  .footer__nav-wrap {
+    position: static;
+    margin-top: 28px;
+  }
+
+  .footer__title {
+    font-size: 19px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer__links {
+    margin-top: 15px;
+    max-width: 320px;
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+
+  .footer__copyright {
+    position: static;
+    margin: 26px 0 0;
+    font-size: 11px;
+    text-align: center;
+    white-space: normal;
+  }
+}

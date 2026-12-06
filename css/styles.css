@@ -509,7 +509,7 @@ a {
     width: 76%;
     max-width: 320px;
     height: auto;
-    margin: 14px auto 0;
+    margin: 14px auto calc(min(76vw, 320px) * -0.0196);
     transform: none;
     filter: grayscale(1) contrast(1.02);
     animation: portrait-in 1.2s ease both;
